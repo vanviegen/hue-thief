@@ -1,5 +1,7 @@
-FROM python:3
-COPY *.py requirements.txt .
-RUN pip3 install wheel
-RUN pip3 install -r requirements.txt
-ENTRYPOINT [ "python3", "hue-thief.py" ]
+FROM python:3.13-slim
+WORKDIR /app
+RUN pip install poetry
+COPY pyproject.toml poetry.lock ./
+RUN poetry install --no-root
+COPY *.py ./
+ENTRYPOINT ["poetry", "run", "python", "hue-thief.py"]
